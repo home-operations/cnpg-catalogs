@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#MISE description="Fail if any PostgreSQL image in the catalogs is not pinned by digest"
+#MISE description="Fail if any image in the catalogs is not pinned by digest"
 set -euo pipefail
 
-unpinned=$(yq '
-    .. | select(tag == "!!str" and key == "image")
+unpinned=$(yq --no-doc '
+    .. | select(tag == "!!str" and (key == "image" or key == "reference"))
     | select(test("@sha256:[a-f0-9]{64}$") | not)
     | filename + ": " + .
 ' catalogs/*/catalog.yaml)
