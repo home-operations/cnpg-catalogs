@@ -1,0 +1,20 @@
+{
+  "apiVersion": "postgresql.cnpg.io/v1",
+  "kind": "ClusterImageCatalog",
+  "metadata": {
+    "name": "home-operations-minimal-" + strenv(OS),
+    "labels": {
+      "images.cnpg.io/family": "postgresql",
+      "images.cnpg.io/type": "minimal",
+      "images.cnpg.io/os": strenv(OS),
+      "images.cnpg.io/publisher": "home-operations.com"
+    }
+  },
+  "spec": {
+    "images": [
+      .images[]
+      | select(.os | any_c(. == strenv(OS)))
+      | {"major": .major, "image": .image}
+    ] | sort_by(.major)
+  }
+} | ... comments = ""
