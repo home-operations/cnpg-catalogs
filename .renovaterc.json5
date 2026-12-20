@@ -50,5 +50,11 @@
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       groupName: "PostgreSQL images",
     },
+    {
+      description: "CloudNativePG rebuilds every extension at once, so their updates share one PR instead of one per extension.",
+      matchFileNames: ["extensions/*.yaml"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/*"],
+      groupName: "CloudNativePG extensions",
+    },
   ],
 }
