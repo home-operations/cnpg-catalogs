@@ -2,4 +2,4 @@
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612140810-minimal-trixie
+    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612140810-minimal-trixie@sha256:219bfbb7aba55a5bb19af7e4969aed6c8c88d1b6e86439a38df66ff3ce84fdcd
