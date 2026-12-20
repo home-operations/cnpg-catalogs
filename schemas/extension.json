@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PostgreSQL extension",
+  "description": "The catalog entry's name is the filename.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["images"],
+  "properties": {
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "postgresql.json#/$defs/image",
+        "properties": {
+          "major": {
+            "description": "Image volume extensions need PostgreSQL 18 or later.",
+            "minimum": 18
+          }
+        }
+      }
+    }
+  }
+}
