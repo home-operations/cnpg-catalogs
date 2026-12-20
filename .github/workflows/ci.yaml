@@ -60,6 +60,59 @@ jobs:
       - name: Check catalogs
         run: mise run 'check:*'
 
+  e2e-matrix:
+    name: E2E Matrix
+    if: ${{ github.event_name != 'push' }}
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    outputs:
+      include: ${{ steps.matrix.outputs.include }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          experimental: true
+          install_args: --locked
+
+      - name: List catalog images
+        id: matrix
+        run: |
+          echo "include=$(yq --output-format json --indent 0 '[.images[] | .major as $major | .os[] | {"os": ., "major": $major}]' postgresql.yaml)" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    name: E2E (${{ matrix.os }}, ${{ matrix.major }})
+    needs: e2e-matrix
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.e2e-matrix.outputs.include) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          experimental: true
+          install_args: --locked
+
+      - name: Run e2e
+        env:
+          OS: ${{ matrix.os }}
+          MAJOR: ${{ matrix.major }}
+        run: mise run e2e "$OS" "$MAJOR"
+
   zizmor:
     name: Zizmor
     runs-on: ubuntu-26.04
@@ -82,6 +135,8 @@ jobs:
     name: Build Success
     needs:
       - check
+      - e2e
+      - e2e-matrix
       - lint
       - zizmor
     runs-on: ubuntu-26.04

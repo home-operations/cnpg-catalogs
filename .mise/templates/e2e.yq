@@ -1,0 +1,38 @@
+load(strenv(CATALOG)) as $catalog
+| [$catalog.spec.images[] | select(.major == env(MAJOR))] as $images
+| (if ($images | length) == 1 then $images[0] else error($catalog.metadata.name + " has no image for PostgreSQL " + strenv(MAJOR)) end) as $image
+| {
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "postgresql.cnpg.io/v1",
+      "kind": "Cluster",
+      "metadata": {"name": "e2e"},
+      "spec": {
+        "instances": 1,
+        "imageCatalogRef": {
+          "apiGroup": "postgresql.cnpg.io",
+          "kind": "ClusterImageCatalog",
+          "name": $catalog.metadata.name,
+          "major": $image.major
+        },
+        "storage": {"size": "1Gi"},
+        "postgresql": {
+          "extensions": [$image.extensions[] | {"name": .name}]
+        }
+      }
+    },
+    {
+      "apiVersion": "postgresql.cnpg.io/v1",
+      "kind": "Database",
+      "metadata": {"name": "e2e"},
+      "spec": {
+        "name": "app",
+        "owner": "app",
+        "cluster": {"name": "e2e"},
+        "extensions": [$image.extensions[] | {"name": load("extensions/" + .name + ".yaml").sql_name}]
+      }
+    }
+  ]
+}
