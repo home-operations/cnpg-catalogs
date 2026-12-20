@@ -2,13 +2,13 @@
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-trixie
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-trixie@sha256:3169e02de539803cb8ba5ca9d55b454660deab345d5d05a04cf09722c9924113
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-bookworm
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-bookworm@sha256:8788d2ee524bfed8db03d9a0b1274116d1f7b5b2b8d3b197adf56082cbfec414
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-trixie
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-trixie@sha256:50a9435a055134412d911c11f678f5dc2707d72b40c43ea74d424608101c0132
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-bookworm
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-bookworm@sha256:24797794f252faeed52b843c9a8815926422bb91fa670c5c7b16cf1ff3b2fb3e
