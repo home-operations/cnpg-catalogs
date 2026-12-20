@@ -3,7 +3,7 @@
 set -euo pipefail
 
 templates=.mise/templates
-out=catalogs
+out=${1:-catalogs}
 
 render() {
     local template=$1 dest=$2

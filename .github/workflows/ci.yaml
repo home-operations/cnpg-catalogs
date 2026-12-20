@@ -40,8 +40,8 @@ jobs:
       - name: Lint
         run: mise run lint
 
-  generate:
-    name: Generate
+  check:
+    name: Check
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -57,8 +57,8 @@ jobs:
           experimental: true
           install_args: --locked
 
-      - name: Check generated files are current
-        run: mise run generate-check
+      - name: Check catalogs
+        run: mise run 'check:*'
 
   zizmor:
     name: Zizmor
@@ -81,7 +81,7 @@ jobs:
     if: ${{ !cancelled() }}
     name: Build Success
     needs:
-      - generate
+      - check
       - lint
       - zizmor
     runs-on: ubuntu-26.04
