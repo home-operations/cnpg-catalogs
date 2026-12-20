@@ -1,4 +1,40 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["local>home-operations/.github:renovate-config"],
+  customManagers: [
+    {
+      customType: "regex",
+      description: [
+        "Base images in postgresql.yaml.",
+        "The replace template writes the digest back, so an unpinned image gets one added.",
+      ],
+      managerFilePatterns: ["/^postgresql\\.yaml$/"],
+      matchStrings: [
+        "image: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
+      ],
+      datasourceTemplate: "docker",
+      autoReplaceStringTemplate: "image: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+    },
+  ],
+  packageRules: [
+    {
+      matchFileNames: ["postgresql.yaml"],
+      pinDigests: true,
+    },
+    {
+      description: [
+        "CloudNativePG tags are <postgres version>-<build timestamp>-<type>-<os>.",
+        "Docker versioning reads everything after the first hyphen as a suffix that has to stay the same, so it would never offer a newer build.",
+        "Rolling tags have no timestamp, so they don't match and are never offered.",
+      ],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{12})-(?<compatibility>.+)$",
+    },
+    {
+      description: "Each PostgreSQL major has its own entry, so a new major is added by hand rather than replacing an older one.",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+  ],
 }
