@@ -1,4 +1,9 @@
-{
+load(strenv(POSTGRESQL)) as $postgresql
+| [
+  strenv(EXTENSIONS) | split(" ") | .[] | select(. != "")
+  | {"name": (split("/") | .[-1] | sub("\.yaml$", "")), "images": load(.).images}
+] as $extensions
+| {
   "apiVersion": "postgresql.cnpg.io/v1",
   "kind": "ClusterImageCatalog",
   "metadata": {
@@ -12,9 +17,20 @@
   },
   "spec": {
     "images": [
-      .images[]
+      $postgresql.images[]
       | select(.os | any_c(. == strenv(OS)))
-      | {"major": .major, "image": .image}
+      | .major as $major
+      | (
+        [
+          $extensions[]
+          | .name as $name
+          | .images[]
+          | select(.major == $major and (.os | any_c(. == strenv(OS))))
+          | {"name": $name, "image": {"reference": .image}}
+        ] | sort_by(.name)
+      ) as $available
+      | {"major": $major, "image": .image}
+      + (if ($available | length) > 0 then {"extensions": $available} else {} end)
     ] | sort_by(.major)
   }
 } | ... comments = ""

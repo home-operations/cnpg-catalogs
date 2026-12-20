@@ -5,10 +5,10 @@
     {
       customType: "regex",
       description: [
-        "Base images in postgresql.yaml.",
+        "Images in postgresql.yaml and extensions/.",
         "The replace template writes the digest back, so an unpinned image gets one added.",
       ],
-      managerFilePatterns: ["/^postgresql\\.yaml$/"],
+      managerFilePatterns: ["/^postgresql\\.yaml$/", "/^extensions/[^/]+\\.yaml$/"],
       matchStrings: [
         "image: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
       ],
@@ -18,7 +18,7 @@
   ],
   packageRules: [
     {
-      matchFileNames: ["postgresql.yaml"],
+      matchFileNames: ["postgresql.yaml", "extensions/*.yaml"],
       pinDigests: true,
     },
     {
@@ -29,6 +29,15 @@
       ],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d{12})-(?<compatibility>.+)$",
+    },
+    {
+      description: [
+        "CloudNativePG extension tags are <extension version>-<build timestamp>-<postgres major>-<os>.",
+        "The build timestamp is compared after the version, so a rebuild is a patch update. The PostgreSQL major and OS are the compatibility part, so an update never moves an entry to another major or OS.",
+      ],
+      matchFileNames: ["extensions/*.yaml"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/*"],
+      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?-(?<build>\\d{12})-(?<compatibility>.+)$",
     },
     {
       description: "Each PostgreSQL major has its own entry, so a new major is added by hand rather than replacing an older one.",

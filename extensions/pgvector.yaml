@@ -1,0 +1,14 @@
+---
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-trixie
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-bookworm
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-trixie
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-bookworm

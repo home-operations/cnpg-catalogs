@@ -18,5 +18,13 @@ spec:
       image: ghcr.io/cloudnative-pg/postgresql:17.12-202612140810-minimal-bookworm@sha256:283712a4e6fbf9d45766681c3d30568cbb33259d3eec282e8c655422ac7177af
     - major: 18
       image: ghcr.io/cloudnative-pg/postgresql:18.7-202612140810-minimal-bookworm@sha256:4cb3cce75be6edd4a77b4c615c81e8f690f1f5cc49699177c24dfdb68f3a3546
+      extensions:
+        - name: pgvector
+          image:
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-bookworm
     - major: 19
       image: ghcr.io/cloudnative-pg/postgresql:19.0-202612140810-minimal-bookworm@sha256:c74949f1628731defdd0ede783f5d2cb0e8cf0b803e592ae45765c8b7fd4f372
+      extensions:
+        - name: pgvector
+          image:
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-bookworm
