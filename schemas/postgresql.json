@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PostgreSQL base images",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["images"],
+  "properties": {
+    "images": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/image" }
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["major", "os", "image"],
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "os": {
+          "description": "Debian releases this image is for. Listing one claims the image is ABI-compatible with it.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "image": {
+          "description": "Image reference with both a tag and a digest. Renovate updates both.",
+          "type": "string",
+          "pattern": "^[^\\s:@]+:[^\\s@]+@sha256:[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

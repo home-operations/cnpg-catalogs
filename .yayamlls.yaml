@@ -1,0 +1,8 @@
+---
+schemas:
+  ./schemas/postgresql.json:
+    - postgresql.yaml
+  ./schemas/extension.json:
+    - extensions/*.yaml
+  https://k8s-schemas.home-operations.com/postgresql.cnpg.io/clusterimagecatalog_v1.json:
+    - catalogs/*/catalog.yaml
