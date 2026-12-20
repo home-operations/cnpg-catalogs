@@ -36,5 +36,10 @@
       matchUpdateTypes: ["major"],
       enabled: false,
     },
+    {
+      description: "CloudNativePG rebuilds every major at once, so their updates share one PR instead of one per major.",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      groupName: "PostgreSQL images",
+    },
   ],
 }
