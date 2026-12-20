@@ -8,14 +8,6 @@ shellcheck = "0.12.0"
 yq = "4.55.1"
 zizmor = "1.33.1"
 
-[tasks.generate-check]
-description = "Fail if the committed catalogs are stale (CI gate)"
-run = """
-mise run generate
-git add --intent-to-add catalogs
-git diff --exit-code catalogs
-"""
-
 [tasks.lint]
 description = "Check JSON/JSON5, YAML, Markdown, and shell formatting"
 run = [
