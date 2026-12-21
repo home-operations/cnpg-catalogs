@@ -25,9 +25,22 @@ spec:
         - name: pgaudit
           image:
             reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612211314-18-bookworm@sha256:f1ef266b9f6ee44e313a5b6d203dabc058cc81d6f8b7b2ab92c5b09849023174
+        - name: pgrouting
+          image:
+            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612211314-18-bookworm@sha256:fb23cccb8e45f605a3a278a0748e21d852355f7ac5e76fb363998fa750d8f4c4
         - name: pgvector
           image:
             reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-18-bookworm@sha256:23ed0a6c5ba829e9bf5aa85a8e8c71631f21f23b5654bcbcab25b8f9c674179b
+        - name: postgis
+          image:
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612211314-18-bookworm@sha256:ed5133ddaa4adf134204d9991f7667b2c37215976a8bd6389811b35f9fcbdd8c
+          ld_library_path:
+            - system
+          env:
+            - name: GDAL_DATA
+              value: ${image_root}/share/gdal
+            - name: PROJ_DATA
+              value: ${image_root}/share/proj
         - name: timescaledb-oss
           image:
             reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-bookworm@sha256:626a3c13ab710337d31e1a2aca385dd545947fa314d021a7e74480430521a9e7
@@ -40,6 +53,19 @@ spec:
         - name: pgaudit
           image:
             reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612211314-19-bookworm@sha256:862a5efd092e6949f5c9ad294cd0e7e72adabab40c5f950029bbe37fdad2a08d
+        - name: pgrouting
+          image:
+            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612211314-19-bookworm@sha256:f2d4d59a744b896e36acdfa167b66a588cc926b628d7c90296b6d39cb0dffacc
         - name: pgvector
           image:
             reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-19-bookworm@sha256:e709bfe4397325bd47cbddc845a44d058a591da36b03bf2d5af5a231d591b64f
+        - name: postgis
+          image:
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612211314-19-bookworm@sha256:c1ce97b6b0b87d2a9dc5e16d195a759737c9e2b346423ab1da718ab2694e68eb
+          ld_library_path:
+            - system
+          env:
+            - name: GDAL_DATA
+              value: ${image_root}/share/gdal
+            - name: PROJ_DATA
+              value: ${image_root}/share/proj

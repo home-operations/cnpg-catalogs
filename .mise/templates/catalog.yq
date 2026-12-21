@@ -1,7 +1,12 @@
 load(strenv(POSTGRESQL)) as $postgresql
 | [
   strenv(EXTENSIONS) | split(" ") | .[] | select(. != "")
-  | {"name": (split("/") | .[-1] | sub("\.yaml$", "")), "images": load(.).images}
+  | load(.) as $extension
+  | {
+    "name": (split("/") | .[-1] | sub("\.yaml$", "")),
+    "images": $extension.images,
+    "configuration": ($extension | pick(["ld_library_path", "env"]))
+  }
 ] as $extensions
 | {
   "apiVersion": "postgresql.cnpg.io/v1",
@@ -24,13 +29,14 @@ load(strenv(POSTGRESQL)) as $postgresql
         [
           $extensions[]
           | .name as $name
+          | .configuration as $configuration
           | .images[]
           | select(.major == $major and (.os | any_c(. == strenv(OS))))
-          | {"name": $name, "image": {"reference": .image}}
+          | {"name": $name, "image": {"reference": .image}} + $configuration
         ] | sort_by(.name)
       ) as $available
       | {"major": $major, "image": .image}
       + (if ($available | length) > 0 then {"extensions": $available} else {} end)
     ] | sort_by(.major)
   }
-} | ... comments = ""
+} | ... comments = "" | ... style = ""
