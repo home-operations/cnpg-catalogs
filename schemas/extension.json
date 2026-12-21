@@ -4,10 +4,10 @@
   "description": "The catalog entry's name is the filename.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sql_name", "images"],
+  "required": ["images"],
   "properties": {
     "sql_name": {
-      "description": "The name CREATE EXTENSION takes, which can differ from the catalog name.",
+      "description": "The name CREATE EXTENSION takes, if it isn't the filename.",
       "type": "string"
     },
     "images": {

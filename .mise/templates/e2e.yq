@@ -31,7 +31,7 @@ load(strenv(CATALOG)) as $catalog
         "name": "app",
         "owner": "app",
         "cluster": {"name": "e2e"},
-        "extensions": [$image.extensions[] | {"name": load("extensions/" + .name + ".yaml").sql_name}]
+        "extensions": [$image.extensions[] | .name as $name | {"name": load("extensions/" + $name + ".yaml").sql_name // $name}]
       }
     }
   ]
