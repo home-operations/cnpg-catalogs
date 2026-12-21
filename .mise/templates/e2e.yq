@@ -1,6 +1,7 @@
 load(strenv(CATALOG)) as $catalog
 | [$catalog.spec.images[] | select(.major == env(MAJOR))] as $images
 | (if ($images | length) == 1 then $images[0] else error($catalog.metadata.name + " has no image for PostgreSQL " + strenv(MAJOR)) end) as $image
+| [$image.extensions[] | .name as $name | load("extensions/" + $name + ".yaml") | .name = $name] as $extensions
 | {
   "apiVersion": "v1",
   "kind": "List",
@@ -19,7 +20,8 @@ load(strenv(CATALOG)) as $catalog
         },
         "storage": {"size": "1Gi"},
         "postgresql": {
-          "extensions": [$image.extensions[] | {"name": .name}]
+          "shared_preload_libraries": ([$extensions[].shared_preload_libraries[]] | unique),
+          "extensions": [$extensions[] | {"name": .name}]
         }
       }
     },
@@ -31,7 +33,7 @@ load(strenv(CATALOG)) as $catalog
         "name": "app",
         "owner": "app",
         "cluster": {"name": "e2e"},
-        "extensions": [$image.extensions[] | .name as $name | {"name": load("extensions/" + $name + ".yaml").sql_name // $name}]
+        "extensions": [$extensions[] | {"name": .sql_name // .name}]
       }
     }
   ]
