@@ -60,5 +60,20 @@
       matchPackageNames: ["ghcr.io/cloudnative-pg/*"],
       groupName: "CloudNativePG extensions",
     },
+    {
+      description: "The Python packages in pyproject.toml share one PR.",
+      matchManagers: ["pep621"],
+      groupName: "Python packages",
+    },
+    {
+      description: [
+        "uv builds this package with its own copy of uv_build when its version is inside the uv_build range in pyproject.toml, and downloads uv_build otherwise, so the two move together.",
+        "The release age is the mise tools group's, which uv already has, so that uv_build waits for it.",
+        "Keep this rule below the Python packages rule, so that its group wins for uv_build.",
+      ],
+      matchDepNames: ["uv", "uv_build"],
+      groupName: "uv",
+      minimumReleaseAge: "3 days",
+    },
   ],
 }
