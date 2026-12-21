@@ -3,13 +3,13 @@ shared_preload_libraries: [pgaudit]
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgaudit:18.1-202612161110-18-trixie@sha256:3717fbc1bc839290d2cd1c6547354e5dc43a44c4e6656cf2e5e6bb649f3bad1d
+    image: ghcr.io/cloudnative-pg/pgaudit:18.1-202612211314-18-trixie@sha256:6a4af80fe676e4da856d2ad324cffbddfc9f08b3ad03b83eb6cfa5714e46853d
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgaudit:18.1-202612161110-18-bookworm@sha256:8850ddf1aa36b7696fda838327a9ef0f0cf39ea541176065e39cee380af599a9
+    image: ghcr.io/cloudnative-pg/pgaudit:18.1-202612211314-18-bookworm@sha256:f1ef266b9f6ee44e313a5b6d203dabc058cc81d6f8b7b2ab92c5b09849023174
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgaudit:19.0-202612161110-19-trixie@sha256:13637dab15872c361e45e1f3a13dd960da13ef674f007d3e6d2a8e3b8d500abd
+    image: ghcr.io/cloudnative-pg/pgaudit:19.0-202612211314-19-trixie@sha256:6e235f1ac9800bb80ef40abf0bf010cccef1c1da8b3ac595f63beb13c669a7b0
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgaudit:19.0-202612161110-19-bookworm@sha256:4591725bd5bb922edf09a7af5f4f2df85d737b101d01226697dff859018a0910
+    image: ghcr.io/cloudnative-pg/pgaudit:19.0-202612211314-19-bookworm@sha256:862a5efd092e6949f5c9ad294cd0e7e72adabab40c5f950029bbe37fdad2a08d
