@@ -7,16 +7,34 @@ kubectl = "1.38.0"
 lefthook = "2.3.3"
 "github:oxc-project/oxc" = { version = "0.83.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 shellcheck = "0.12.0"
+uv = "0.13.17"
 "github:home-operations/yayamlls" = "0.3.3"
-yq = "4.55.1"
 zizmor = "1.33.1"
 
+[tasks.generate]
+description = "Render catalogs/ from postgresql.yaml and extensions/, and schemas/ from scripts/catalogs/models.py"
+run = "uv run --quiet --locked --no-dev catalogs generate"
+
+[tasks."check:generated"]
+description = "Fail if a source file is invalid, or catalogs/ or schemas/ is stale"
+run = "uv run --quiet --locked --no-dev catalogs check"
+
+[tasks."e2e:matrix"]
+description = "Print every catalog image as a GitHub Actions matrix"
+run = "uv run --quiet --locked --no-dev catalogs e2e-matrix"
+
 [tasks.lint]
-description = "Check JSON/JSON5, YAML, Markdown, and shell formatting"
+description = "Check JSON/JSON5, YAML, Markdown, shell and Python formatting, and lint shell and Python"
 run = [
   "oxfmt --check .",
   "git ls-files -co --exclude-standard '*.sh' | xargs -r shellcheck",
+  "uv run --quiet --locked ruff format --check scripts",
+  "uv run --quiet --locked ruff check scripts",
 ]
+
+[tasks.test]
+description = "Test the catalogs command"
+run = "uv run --quiet --locked pytest"
 
 [hooks]
 postinstall = "lefthook install"

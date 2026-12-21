@@ -1,3 +1,5 @@
 .claude
 .private
 mise.local.toml
+.venv/
+__pycache__/

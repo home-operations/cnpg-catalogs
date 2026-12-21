@@ -1,60 +1,99 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PostgreSQL extension",
-  "description": "The catalog entry's name is the filename.",
-  "type": "object",
+  "$comment": "Generated from scripts/catalogs/models.py by `mise run generate`. DO NOT EDIT.",
+  "$defs": {
+    "EnvVar": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "value"],
+      "title": "EnvVar",
+      "type": "object"
+    },
+    "ExtensionImage": {
+      "additionalProperties": false,
+      "properties": {
+        "major": {
+          "description": "Image volume extensions need PostgreSQL 18 or later.",
+          "minimum": 18,
+          "type": "integer"
+        },
+        "os": {
+          "description": "Debian releases this image is for. Listing one claims the image is ABI-compatible with it.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "image": {
+          "description": "Image reference with both a tag and a digest. Renovate updates both.",
+          "pattern": "^[^\\s:@]+:[^\\s@]+@sha256:[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["major", "os", "image"],
+      "title": "ExtensionImage",
+      "type": "object"
+    }
+  },
   "additionalProperties": false,
-  "required": ["images"],
+  "description": "The catalog entry's name is the filename.",
   "properties": {
     "sql_name": {
       "description": "The name CREATE EXTENSION takes, if it isn't the filename.",
+      "minLength": 1,
       "type": "string"
     },
     "shared_preload_libraries": {
       "description": "Libraries a Cluster has to preload to use this extension.",
-      "type": "array",
+      "items": {
+        "type": "string"
+      },
       "minItems": 1,
-      "uniqueItems": true,
-      "items": { "type": "string" }
+      "type": "array",
+      "uniqueItems": true
     },
     "required_extensions": {
       "description": "Extensions this one depends on, by filename.",
-      "type": "array",
+      "items": {
+        "type": "string"
+      },
       "minItems": 1,
-      "uniqueItems": true,
-      "items": { "type": "string" }
+      "type": "array",
+      "uniqueItems": true
     },
     "ld_library_path": {
       "description": "Copied to the catalog entry.",
-      "type": "array",
+      "items": {
+        "type": "string"
+      },
       "minItems": 1,
-      "items": { "type": "string" }
+      "type": "array"
     },
     "env": {
       "description": "Copied to the catalog entry.",
-      "type": "array",
-      "minItems": 1,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["name", "value"],
-        "properties": {
-          "name": { "type": "string" },
-          "value": { "type": "string" }
-        }
-      }
+        "$ref": "#/$defs/EnvVar"
+      },
+      "minItems": 1,
+      "type": "array"
     },
     "images": {
-      "type": "array",
       "items": {
-        "$ref": "postgresql.json#/$defs/image",
-        "properties": {
-          "major": {
-            "description": "Image volume extensions need PostgreSQL 18 or later.",
-            "minimum": 18
-          }
-        }
-      }
+        "$ref": "#/$defs/ExtensionImage"
+      },
+      "type": "array"
     }
-  }
+  },
+  "required": ["images"],
+  "title": "PostgreSQL extension",
+  "type": "object"
 }
