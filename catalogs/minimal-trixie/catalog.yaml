@@ -19,12 +19,27 @@ spec:
     - major: 18
       image: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
       extensions:
+        - name: pg-ivm
+          image:
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-18-trixie@sha256:b391f63cbdfd4cd2c0539c46557cde154853caa0eb6791f7a76ed7cdee47fdf9
+        - name: pgaudit
+          image:
+            reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612161110-18-trixie@sha256:3717fbc1bc839290d2cd1c6547354e5dc43a44c4e6656cf2e5e6bb649f3bad1d
         - name: pgvector
           image:
             reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-trixie@sha256:3169e02de539803cb8ba5ca9d55b454660deab345d5d05a04cf09722c9924113
+        - name: timescaledb-oss
+          image:
+            reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612161110-18-trixie@sha256:cb20e638722afedb07fe27efe38bf98ddceb2a6a2ef06bb9d4942b69296b6935
     - major: 19
       image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-trixie@sha256:fadec19fa20bff42f0bdeeb340b990b1f82fcd15510b8dcc942f9f362a893206
       extensions:
+        - name: pg-ivm
+          image:
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-19-trixie@sha256:672c5eff30bb2309a39396fb0c75e1e38861b44b5bc12c385e461ff74f638570
+        - name: pgaudit
+          image:
+            reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612161110-19-trixie@sha256:13637dab15872c361e45e1f3a13dd960da13ef674f007d3e6d2a8e3b8d500abd
         - name: pgvector
           image:
             reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-trixie@sha256:50a9435a055134412d911c11f678f5dc2707d72b40c43ea74d424608101c0132

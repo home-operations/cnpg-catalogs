@@ -1,0 +1,16 @@
+---
+sql_name: pg_ivm
+shared_preload_libraries: [pg_ivm]
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-18-trixie@sha256:b391f63cbdfd4cd2c0539c46557cde154853caa0eb6791f7a76ed7cdee47fdf9
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-18-bookworm@sha256:31711ae48b75d5c79805f9209d0982070d65ebbdad7a666044cba0209d86fb0e
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-19-trixie@sha256:672c5eff30bb2309a39396fb0c75e1e38861b44b5bc12c385e461ff74f638570
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-19-bookworm@sha256:92ef610a51f80232b33aaa6b80b5fc34df0aaeb82f9577ceb5fca7878400fc37
