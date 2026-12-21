@@ -21,25 +21,25 @@ spec:
       extensions:
         - name: pg-ivm
           image:
-            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-18-bookworm@sha256:31711ae48b75d5c79805f9209d0982070d65ebbdad7a666044cba0209d86fb0e
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-18-bookworm@sha256:f96783cb7a1057a7d32facc55b364bf5e859a5ab1595a7d16aa3ab63ad0ed1f4
         - name: pgaudit
           image:
-            reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612161110-18-bookworm@sha256:8850ddf1aa36b7696fda838327a9ef0f0cf39ea541176065e39cee380af599a9
+            reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612211314-18-bookworm@sha256:f1ef266b9f6ee44e313a5b6d203dabc058cc81d6f8b7b2ab92c5b09849023174
         - name: pgvector
           image:
-            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-18-bookworm@sha256:8788d2ee524bfed8db03d9a0b1274116d1f7b5b2b8d3b197adf56082cbfec414
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-18-bookworm@sha256:23ed0a6c5ba829e9bf5aa85a8e8c71631f21f23b5654bcbcab25b8f9c674179b
         - name: timescaledb-oss
           image:
-            reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612161110-18-bookworm@sha256:7e99b811638d27a0a91beed97eea22e548e0980a1cda2695c6878ff6bf9b4bf8
+            reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-bookworm@sha256:626a3c13ab710337d31e1a2aca385dd545947fa314d021a7e74480430521a9e7
     - major: 19
       image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-bookworm@sha256:27f766e1128b3712b92b8acf1a62a3bbf13fecec4f39458f99c5aa78449f747e
       extensions:
         - name: pg-ivm
           image:
-            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612161110-19-bookworm@sha256:92ef610a51f80232b33aaa6b80b5fc34df0aaeb82f9577ceb5fca7878400fc37
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-19-bookworm@sha256:eecf6dbea0431e568fa694da3fea43cf444a514ad441411b9e35287456e4725f
         - name: pgaudit
           image:
-            reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612161110-19-bookworm@sha256:4591725bd5bb922edf09a7af5f4f2df85d737b101d01226697dff859018a0910
+            reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612211314-19-bookworm@sha256:862a5efd092e6949f5c9ad294cd0e7e72adabab40c5f950029bbe37fdad2a08d
         - name: pgvector
           image:
-            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612161110-19-bookworm@sha256:24797794f252faeed52b843c9a8815926422bb91fa670c5c7b16cf1ff3b2fb3e
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-19-bookworm@sha256:e709bfe4397325bd47cbddc845a44d058a591da36b03bf2d5af5a231d591b64f
