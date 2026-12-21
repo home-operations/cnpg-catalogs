@@ -33,6 +33,7 @@ jobs:
           task: generate
           paths: |
             catalogs
+            schemas
 
   push:
     if: ${{ needs.regenerate.outputs.changed == 'true' }}
@@ -50,3 +51,4 @@ jobs:
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
           paths: |
             catalogs
+            schemas

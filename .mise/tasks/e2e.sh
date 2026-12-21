@@ -44,7 +44,7 @@ kube apply --server-side --filename "https://github.com/cloudnative-pg/cloudnati
 kube --namespace cnpg-system rollout status deployment/cnpg-controller-manager --timeout 5m
 
 kube apply --kustomize "catalogs/minimal-$os"
-CATALOG="catalogs/minimal-$os/catalog.yaml" MAJOR="$major" yq --null-input --from-file .mise/templates/e2e.yq | kube apply --filename -
+uv run --quiet --locked --no-dev catalogs e2e-manifests "$os" "$major" | kube apply --filename -
 
 kube wait cluster/e2e --for condition=Ready --timeout 10m
 kube wait database/e2e --for jsonpath='{.status.applied}'=true --timeout 5m

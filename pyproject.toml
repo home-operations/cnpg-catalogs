@@ -1,0 +1,27 @@
+[project]
+name = "cnpg-catalogs"
+version = "0.0.0"
+requires-python = ">=3.14"
+dependencies = ["pydantic==2.14.4", "pyyaml==6.0.5"]
+
+[project.scripts]
+catalogs = "catalogs.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.17.5"]
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "catalogs"
+module-root = "scripts"
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["scripts/tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["scripts"]

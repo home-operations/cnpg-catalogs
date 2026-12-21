@@ -60,6 +60,9 @@ jobs:
       - name: Check catalogs
         run: mise run 'check:*'
 
+      - name: Test
+        run: mise run test
+
   e2e-matrix:
     name: E2E Matrix
     if: ${{ github.event_name != 'push' }}
@@ -83,7 +86,8 @@ jobs:
       - name: List catalog images
         id: matrix
         run: |
-          echo "include=$(yq --output-format json --indent 0 '[.images[] | .major as $major | .os[] | {"os": ., "major": $major}]' postgresql.yaml)" >> "$GITHUB_OUTPUT"
+          include=$(mise run e2e:matrix)
+          echo "include=$include" >> "$GITHUB_OUTPUT"
 
   e2e:
     name: E2E (${{ matrix.os }}, ${{ matrix.major }})

@@ -1,38 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PostgreSQL base images",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["images"],
-  "properties": {
-    "images": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/image" }
-    }
-  },
+  "$comment": "Generated from scripts/catalogs/models.py by `mise run generate`. DO NOT EDIT.",
   "$defs": {
-    "image": {
-      "type": "object",
+    "Image": {
       "additionalProperties": false,
-      "required": ["major", "os", "image"],
       "properties": {
         "major": {
-          "type": "integer",
-          "minimum": 10
+          "minimum": 10,
+          "type": "integer"
         },
         "os": {
           "description": "Debian releases this image is for. Listing one claims the image is ABI-compatible with it.",
-          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "minItems": 1,
-          "uniqueItems": true,
-          "items": { "type": "string" }
+          "type": "array",
+          "uniqueItems": true
         },
         "image": {
           "description": "Image reference with both a tag and a digest. Renovate updates both.",
-          "type": "string",
-          "pattern": "^[^\\s:@]+:[^\\s@]+@sha256:[a-f0-9]{64}$"
+          "pattern": "^[^\\s:@]+:[^\\s@]+@sha256:[a-f0-9]{64}$",
+          "type": "string"
         }
-      }
+      },
+      "required": ["major", "os", "image"],
+      "title": "Image",
+      "type": "object"
     }
-  }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "images": {
+      "items": {
+        "$ref": "#/$defs/Image"
+      },
+      "type": "array"
+    }
+  },
+  "required": ["images"],
+  "title": "PostgreSQL base images",
+  "type": "object"
 }
