@@ -6,6 +6,10 @@
   "additionalProperties": false,
   "required": ["images"],
   "properties": {
+    "sql_name": {
+      "description": "The name CREATE EXTENSION takes, if it isn't the filename.",
+      "type": "string"
+    },
     "images": {
       "type": "array",
       "items": {

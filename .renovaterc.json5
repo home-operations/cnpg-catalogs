@@ -5,10 +5,14 @@
     {
       customType: "regex",
       description: [
-        "Images in postgresql.yaml and extensions/.",
+        "Images in postgresql.yaml, extensions/ and the e2e kind config.",
         "The replace template writes the digest back, so an unpinned image gets one added.",
       ],
-      managerFilePatterns: ["/^postgresql\\.yaml$/", "/^extensions/[^/]+\\.yaml$/"],
+      managerFilePatterns: [
+        "/^postgresql\\.yaml$/",
+        "/^extensions/[^/]+\\.yaml$/",
+        "/^\\.mise/kind\\.yaml$/",
+      ],
       matchStrings: [
         "image: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?",
       ],

@@ -1,4 +1,5 @@
 ---
+sql_name: vector
 images:
   - major: 18
     os: [trixie]
