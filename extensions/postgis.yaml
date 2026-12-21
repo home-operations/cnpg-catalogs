@@ -1,0 +1,20 @@
+---
+ld_library_path: [system]
+env:
+  - name: GDAL_DATA
+    value: ${image_root}/share/gdal
+  - name: PROJ_DATA
+    value: ${image_root}/share/proj
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612161110-18-trixie@sha256:813b53e4efad81e6ed1a55a06542684a84461fe29361c5aeba7a9295fd8300bf
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612161110-18-bookworm@sha256:0a51b37c480eecda46e2b592a9ab84c8c4a8a0c44b829d6d7ed3eb4265127d2a
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612161110-19-trixie@sha256:a7ea48742317245f2d3de16a315b6f9f4af7e34bdfb8328a74b921cd9b594328
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612161110-19-bookworm@sha256:95ee2f95057360469172980d92879c5ad65ebe2dc148d0cff699729b218b367c

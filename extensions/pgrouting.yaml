@@ -1,0 +1,15 @@
+---
+required_extensions: [postgis]
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612161110-18-trixie@sha256:bca7f23d29ea47eb2197715f97af2f5da06145e046870a879892f03e76c0f819
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612161110-18-bookworm@sha256:62dec21f086daf0cf35f81f0521d4a7a9f7f68461cb4249561ba1f3065e7d0b4
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612161110-19-trixie@sha256:8bb372629e7f36b4affe490ccdd23c3a41093eb9df181a7296117c0257908a24
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612161110-19-bookworm@sha256:1b68951c825143866a3ec59654ad2c77b5d6d3667332f94fe537869a216ed35b

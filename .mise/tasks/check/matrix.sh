@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Fail if a major and OS are listed twice in one file, or an extension has no base image for them"
+#MISE description="Fail if a major and OS are listed twice in one file, or an extension has no base image or required extension for them"
 set -euo pipefail
 
 errors=$(yq --no-doc '
@@ -14,6 +14,14 @@ errors=$(yq --no-doc '
         (
             $entries[] | select($file != "postgresql.yaml") | select(. as $entry | $base | any_c(. == $entry) | not)
             | $file + ": " + . + " has no base image in postgresql.yaml"
+        ),
+        (
+            (.required_extensions // [])[] as $required ireduce ([]; . + [
+                [load("extensions/" + $required + ".yaml").images[] | .major as $major | .os[] | "PostgreSQL " + ($major | tostring) + " on " + .] as $available
+                | $entries[] | select(. as $entry | $available | any_c(. == $entry) | not)
+                | $file + ": " + . + " needs " + $required + ", which has no image for it"
+            ])
+            | .[]
         )
     )
 ' postgresql.yaml extensions/*.yaml)
