@@ -47,6 +47,9 @@ spec:
         - name: timescaledb-oss
           image:
             reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-bookworm@sha256:626a3c13ab710337d31e1a2aca385dd545947fa314d021a7e74480430521a9e7
+        - name: vchord
+          image:
+            reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18@sha256:4d9b1d96766b90ca7b81627f7487b1425661daa1cb701ce0e1d42eedd2ca5b32
         - name: wal2json
           image:
             reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-bookworm@sha256:8c31ae892872bf42284a3c4b3aacdbff4917d1362798ae32c3f59831820385c0
@@ -78,6 +81,9 @@ spec:
               value: ${image_root}/share/gdal
             - name: PROJ_DATA
               value: ${image_root}/share/proj
+        - name: vchord
+          image:
+            reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19@sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f
         - name: wal2json
           image:
             reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-bookworm@sha256:0bea7ad37b37b42d05ee0b80a8f9749b05eead745258869528491be7abc0c753
