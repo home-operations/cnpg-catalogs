@@ -10,7 +10,7 @@ from catalogs.catalog import catalog_name
 from catalogs.formatting import dump_yaml
 from catalogs.generate import generated_files, stale, write
 from catalogs.models import Target
-from catalogs.sources import SourceError, load_sources
+from catalogs.sources import SourceError, Sources, load_sources
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,15 +27,25 @@ def _check(args: argparse.Namespace) -> int:
     return 1 if diffs else 0
 
 
-def _e2e_manifests(args: argparse.Namespace) -> int:
-    sources = load_sources(ROOT)
+def _target(args: argparse.Namespace, sources: Sources) -> Target:
     target = Target(args.major, args.os)
     if not sources.postgresql.runs_on(target):
-        print(
-            f"{catalog_name(target.os)} has no image for PostgreSQL {target.major}", file=sys.stderr
-        )
-        return 1
-    print(dump_yaml(e2e.manifests(sources, target)), end="")
+        sys.exit(f"{catalog_name(target.os)} has no image for PostgreSQL {target.major}")
+    return target
+
+
+def _e2e_manifests(args: argparse.Namespace) -> int:
+    sources = load_sources(ROOT)
+    print(dump_yaml(e2e.manifests(sources, _target(args, sources))), end="")
+    return 0
+
+
+def _e2e_sql(args: argparse.Namespace) -> int:
+    sources = load_sources(ROOT)
+    clusters = e2e.clusters(sources, _target(args, sources))
+    if args.cluster not in clusters:
+        sys.exit(f"the e2e test has no Cluster {args.cluster}")
+    print(e2e.sql(clusters[args.cluster]), end="")
     return 0
 
 
@@ -58,6 +68,11 @@ def main() -> int:
     manifests.add_argument("os")
     manifests.add_argument("major", type=int)
     manifests.set_defaults(run=_e2e_manifests)
+    sql = commands.add_parser("e2e-sql", help="print the psql script for one of the e2e Clusters")
+    sql.add_argument("os")
+    sql.add_argument("major", type=int)
+    sql.add_argument("cluster")
+    sql.set_defaults(run=_e2e_sql)
     commands.add_parser("e2e-matrix", help="print every catalog image as JSON").set_defaults(
         run=_e2e_matrix
     )

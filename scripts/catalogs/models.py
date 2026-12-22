@@ -71,6 +71,20 @@ class EnvVar(_Model):
     value: str
 
 
+class E2E(_Model):
+    own_cluster: bool = Field(
+        False,
+        description="true runs the extension in its own Cluster, "
+        "for an extension that disrupts PostgreSQL by design.",
+    )
+    sql: str = Field(
+        "",
+        min_length=1,
+        description="A psql script that runs as the superuser in the Database, "
+        "after it has created the extensions. It stops at the first error.",
+    )
+
+
 class _Source(_Model):
     """A source file. Validate it with `context={"file": <path in the repository>}`."""
 
@@ -129,6 +143,16 @@ class Extension(_Source):
     env: list[EnvVar] = Field(
         default_factory=list, min_length=1, description="Copied to the catalog entry."
     )
+    postgresql_parameters: dict[str, str] = Field(
+        default_factory=dict,
+        min_length=1,
+        description="PostgreSQL parameters a Cluster has to set to use this extension.",
+    )
+    create_extension: bool = Field(
+        True,
+        description="false for an extension that a Database can't create, like an output plugin.",
+    )
+    e2e: E2E = Field(default_factory=E2E, description="How the e2e test runs it.")
     images: list[ExtensionImage]
 
     @model_validator(mode="after")
@@ -150,8 +174,9 @@ class Extension(_Source):
 
 
 class _SchemaGenerator(GenerateJsonSchema):
-    """Leaves out field titles, which repeat the field names, and defaults, which are
-    placeholders: sql_name's validator replaces its default with the filename."""
+    """Leaves out field titles, which repeat the field names, and defaults, which the
+    descriptions cover: sql_name's is only a placeholder, which its validator replaces with the
+    filename."""
 
     def default_schema(self, schema: Any) -> Any:
         return self.generate_inner(schema["schema"])
