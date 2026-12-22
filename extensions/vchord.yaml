@@ -1,0 +1,28 @@
+---
+shared_preload_libraries: [vchord]
+required_extensions: [pgvector]
+e2e:
+  sql: |
+    CREATE TABLE e2e_vchord (id bigserial PRIMARY KEY, embedding vector(3));
+    INSERT INTO e2e_vchord (embedding)
+    SELECT ARRAY[random(), random(), random()]::real[] FROM generate_series(1, 1000);
+    CREATE INDEX e2e_vchord_embedding ON e2e_vchord USING vchordrq (embedding vector_l2_ops);
+    DO $$
+    DECLARE
+      plan text;
+    BEGIN
+      SET LOCAL enable_seqscan = off;
+      EXPLAIN (FORMAT JSON) SELECT id FROM e2e_vchord ORDER BY embedding <-> '[3, 1, 2]' LIMIT 5 INTO plan;
+      ASSERT plan LIKE '%"Index Name": "e2e_vchord_embedding"%', 'the query did not use the vchordrq index';
+      ASSERT (
+        SELECT count(*) FROM (SELECT id FROM e2e_vchord ORDER BY embedding <-> '[3, 1, 2]' LIMIT 5) AS nearest
+      ) = 5, 'the vchordrq index did not return 5 rows';
+    END
+    $$;
+images:
+  - major: 18
+    os: [trixie, bookworm]
+    image: ghcr.io/pgsty/cnpg/vchord:1.5.0-18@sha256:4d9b1d96766b90ca7b81627f7487b1425661daa1cb701ce0e1d42eedd2ca5b32
+  - major: 19
+    os: [trixie, bookworm]
+    image: ghcr.io/pgsty/cnpg/vchord:1.5.0-19@sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f

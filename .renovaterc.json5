@@ -61,6 +61,12 @@
       groupName: "CloudNativePG extensions",
     },
     {
+      description: "Extension images from outside CloudNativePG aren't signed, so their updates wait for a review instead of merging themselves.",
+      matchFileNames: ["extensions/*.yaml"],
+      matchPackageNames: ["!ghcr.io/cloudnative-pg/*"],
+      automerge: false,
+    },
+    {
       description: "The Python packages in pyproject.toml share one PR.",
       matchManagers: ["pep621"],
       groupName: "Python packages",
