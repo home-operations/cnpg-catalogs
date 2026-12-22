@@ -29,7 +29,14 @@ def test_field_errors(tmp_path: Path) -> None:
     root = write_sources(
         tmp_path,
         [{"major": 18, "os": ["trixie", "trixie"], "image": "example.com/postgresql:18"}],
-        {"pgaudit": {"sql_name": "", "shared_preload_libraries": [], "images": []}},
+        {
+            "pgaudit": {
+                "sql_name": "",
+                "shared_preload_libraries": [],
+                "e2e": {"sql": ""},
+                "images": [],
+            }
+        },
     )
     assert errors(root) == [
         "postgresql.yaml: images.0.os: Value error, lists trixie more than once",
@@ -42,6 +49,7 @@ def test_field_errors(tmp_path: Path) -> None:
             "extensions/pgaudit.yaml: shared_preload_libraries: "
             "List should have at least 1 item after validation, not 0"
         ),
+        "extensions/pgaudit.yaml: e2e.sql: String should have at least 1 character",
     ]
 
 

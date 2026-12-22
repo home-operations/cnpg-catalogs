@@ -2,6 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$comment": "Generated from scripts/catalogs/models.py by `mise run generate`. DO NOT EDIT.",
   "$defs": {
+    "E2E": {
+      "additionalProperties": false,
+      "properties": {
+        "own_cluster": {
+          "description": "true runs the extension in its own Cluster, for an extension that disrupts PostgreSQL by design.",
+          "type": "boolean"
+        },
+        "sql": {
+          "description": "A psql script that runs as the superuser in the Database, after it has created the extensions. It stops at the first error.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "title": "E2E",
+      "type": "object"
+    },
     "EnvVar": {
       "additionalProperties": false,
       "properties": {
@@ -85,6 +101,22 @@
       },
       "minItems": 1,
       "type": "array"
+    },
+    "postgresql_parameters": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "PostgreSQL parameters a Cluster has to set to use this extension.",
+      "minProperties": 1,
+      "type": "object"
+    },
+    "create_extension": {
+      "description": "false for an extension that a Database can't create, like an output plugin.",
+      "type": "boolean"
+    },
+    "e2e": {
+      "$ref": "#/$defs/E2E",
+      "description": "How the e2e test runs it."
     },
     "images": {
       "items": {

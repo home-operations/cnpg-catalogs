@@ -1,0 +1,30 @@
+---
+postgresql_parameters:
+  output_plugin_libraries: pgoutput, test_decoding, wal2json
+create_extension: false
+e2e:
+  sql: |
+    SELECT slot_name FROM pg_create_logical_replication_slot('e2e', 'wal2json', true);
+    CREATE TABLE e2e_wal2json (id integer PRIMARY KEY);
+    INSERT INTO e2e_wal2json VALUES (1);
+    DO $$
+    BEGIN
+      ASSERT EXISTS (
+        SELECT FROM pg_logical_slot_get_changes('e2e', NULL, NULL)
+        WHERE data::jsonb -> 'change' @> '[{"kind": "insert", "table": "e2e_wal2json"}]'
+      ), 'wal2json did not decode the insert';
+    END
+    $$;
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-trixie@sha256:8558710697099208adca3a816c309af51cd96dcc26bb44909345d00f9ab5339f
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-bookworm@sha256:8c31ae892872bf42284a3c4b3aacdbff4917d1362798ae32c3f59831820385c0
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-trixie@sha256:343da94743bb1953a8cf13997bf0f5aa746be9f815eaf23b73d428c35c9ea6ca
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-bookworm@sha256:0bea7ad37b37b42d05ee0b80a8f9749b05eead745258869528491be7abc0c753

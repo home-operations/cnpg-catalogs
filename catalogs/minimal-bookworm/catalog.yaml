@@ -19,6 +19,9 @@ spec:
     - major: 18
       image: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-minimal-bookworm@sha256:8a7000d4952e415cafc638a1d6c162f0aec904acbb250da4f8b43694a7b74877
       extensions:
+        - name: pg-crash
+          image:
+            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-18-bookworm@sha256:24ee24e2e886792128359a90a0085555d6c4bb06de2d4e3c3d84f9a5d7e63f8b
         - name: pg-ivm
           image:
             reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-18-bookworm@sha256:f96783cb7a1057a7d32facc55b364bf5e859a5ab1595a7d16aa3ab63ad0ed1f4
@@ -44,9 +47,15 @@ spec:
         - name: timescaledb-oss
           image:
             reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-bookworm@sha256:626a3c13ab710337d31e1a2aca385dd545947fa314d021a7e74480430521a9e7
+        - name: wal2json
+          image:
+            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-bookworm@sha256:8c31ae892872bf42284a3c4b3aacdbff4917d1362798ae32c3f59831820385c0
     - major: 19
       image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-bookworm@sha256:27f766e1128b3712b92b8acf1a62a3bbf13fecec4f39458f99c5aa78449f747e
       extensions:
+        - name: pg-crash
+          image:
+            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-19-bookworm@sha256:742c72426c00a78c6f18804fc388407ca86fec6e3a167afc25035c85514338c7
         - name: pg-ivm
           image:
             reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-19-bookworm@sha256:eecf6dbea0431e568fa694da3fea43cf444a514ad441411b9e35287456e4725f
@@ -69,3 +78,6 @@ spec:
               value: ${image_root}/share/gdal
             - name: PROJ_DATA
               value: ${image_root}/share/proj
+        - name: wal2json
+          image:
+            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-bookworm@sha256:0bea7ad37b37b42d05ee0b80a8f9749b05eead745258869528491be7abc0c753

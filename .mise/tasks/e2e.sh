@@ -22,7 +22,7 @@ diagnose() {
     kube get clusters,databases,pods --output wide
     kube get clusters,databases --output yaml
     kube get events --sort-by .lastTimestamp
-    kube logs --selector cnpg.io/cluster=e2e --all-containers --tail 200
+    kube logs --selector cnpg.io/cluster --all-containers --prefix --tail 200
     kube --namespace cnpg-system logs deployment/cnpg-controller-manager --tail 200
 }
 
@@ -46,5 +46,13 @@ kube --namespace cnpg-system rollout status deployment/cnpg-controller-manager -
 kube apply --kustomize "catalogs/minimal-$os"
 uv run --quiet --locked --no-dev catalogs e2e-manifests "$os" "$major" | kube apply --filename -
 
-kube wait cluster/e2e --for condition=Ready --timeout 10m
-kube wait database/e2e --for jsonpath='{.status.applied}'=true --timeout 5m
+kube wait clusters --all --for condition=Ready --timeout 10m
+kube wait databases --all --for jsonpath='{.status.applied}'=true --timeout 5m
+
+clusters=$(kube get clusters --output jsonpath='{.items[*].metadata.name}')
+for cluster in $clusters; do
+    sql=$(uv run --quiet --locked --no-dev catalogs e2e-sql "$os" "$major" "$cluster")
+    if [[ -n $sql ]]; then
+        kube exec --stdin "$cluster-1" --container postgres -- psql --set ON_ERROR_STOP=1 --dbname app --file - <<<"$sql"
+    fi
+done

@@ -1,0 +1,18 @@
+---
+shared_preload_libraries: [pg_crash]
+create_extension: false
+e2e:
+  own_cluster: true
+images:
+  - major: 18
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-18-trixie@sha256:0570b9bc93e30c396047a8606c61319499037ef63cb023ae87c3889dea97762e
+  - major: 18
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-18-bookworm@sha256:24ee24e2e886792128359a90a0085555d6c4bb06de2d4e3c3d84f9a5d7e63f8b
+  - major: 19
+    os: [trixie]
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-19-trixie@sha256:5a1088fc0750814cff08b88896e2baaf5efba276a667e3a9d50a9a44d8da541a
+  - major: 19
+    os: [bookworm]
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-19-bookworm@sha256:742c72426c00a78c6f18804fc388407ca86fec6e3a167afc25035c85514338c7
