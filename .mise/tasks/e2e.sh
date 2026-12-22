@@ -49,10 +49,10 @@ uv run --quiet --locked --no-dev catalogs e2e-manifests "$os" "$major" | kube ap
 kube wait clusters --all --for condition=Ready --timeout 10m
 kube wait databases --all --for jsonpath='{.status.applied}'=true --timeout 5m
 
-clusters=$(kube get clusters --output jsonpath='{.items[*].metadata.name}')
-for cluster in $clusters; do
-    sql=$(uv run --quiet --locked --no-dev catalogs e2e-sql "$os" "$major" "$cluster")
+postgres_clusters=$(kube get clusters --output jsonpath='{.items[*].metadata.name}')
+for name in $postgres_clusters; do
+    sql=$(uv run --quiet --locked --no-dev catalogs e2e-sql "$os" "$major" "$name")
     if [[ -n $sql ]]; then
-        kube exec --stdin "$cluster-1" --container postgres -- psql --set ON_ERROR_STOP=1 --dbname app --file - <<<"$sql"
+        kube exec --stdin "$name-1" --container postgres -- psql --set ON_ERROR_STOP=1 --dbname app --file - <<<"$sql"
     fi
 done
