@@ -4,7 +4,7 @@ shared_preload_libraries: [timescaledb]
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-trixie@sha256:4d676814d674379b4f0d2c4e548f9394627ebc13bdcb8b92cfa74edcb8b80993
+    image: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612221513-18-trixie@sha256:99bebd70a47e72b30fae744ea0975114152171afd5a87f7571333688c3b89960
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-bookworm@sha256:626a3c13ab710337d31e1a2aca385dd545947fa314d021a7e74480430521a9e7
+    image: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612221513-18-bookworm@sha256:1ec1339a1e81ea21a5e24014b7ab32b0c398713856e865c55aef95542e53ef04
