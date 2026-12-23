@@ -114,6 +114,13 @@ def _required_first(extensions: list[Extension]) -> list[Extension]:
     return ordered
 
 
+ARCHITECTURES = ["amd64", "arm64"]
+
+
 def matrix(sources: Sources) -> list[Document]:
-    """Every catalog image, as a GitHub Actions matrix."""
-    return [{"os": target.os, "major": target.major} for target in sources.postgresql.targets()]
+    """Every catalog image on every architecture, as a GitHub Actions matrix."""
+    return [
+        {"os": target.os, "major": target.major, "arch": arch}
+        for target in sources.postgresql.targets()
+        for arch in ARCHITECTURES
+    ]

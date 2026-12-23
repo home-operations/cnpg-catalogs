@@ -22,7 +22,7 @@ description = "Fail if a source file is invalid, or catalogs/ or schemas/ is sta
 run = "uv run --quiet --locked --no-dev catalogs check"
 
 [tasks."e2e:matrix"]
-description = "Print every catalog image as a GitHub Actions matrix"
+description = "Print every catalog image on every architecture as a GitHub Actions matrix"
 run = "uv run --quiet --locked --no-dev catalogs e2e-matrix"
 
 [tasks.lint]

@@ -104,7 +104,10 @@ def test_sql(tmp_path: Path) -> None:
 def test_matrix(tmp_path: Path) -> None:
     loaded = sources(tmp_path, [image(17, "trixie"), image(18, "trixie", "bookworm")], {})
     assert e2e.matrix(loaded) == [
-        {"os": "trixie", "major": 17},
-        {"os": "trixie", "major": 18},
-        {"os": "bookworm", "major": 18},
+        {"os": "trixie", "major": 17, "arch": "amd64"},
+        {"os": "trixie", "major": 17, "arch": "arm64"},
+        {"os": "trixie", "major": 18, "arch": "amd64"},
+        {"os": "trixie", "major": 18, "arch": "arm64"},
+        {"os": "bookworm", "major": 18, "arch": "amd64"},
+        {"os": "bookworm", "major": 18, "arch": "arm64"},
     ]
