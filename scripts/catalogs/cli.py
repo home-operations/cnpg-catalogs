@@ -73,9 +73,9 @@ def main() -> int:
     sql.add_argument("major", type=int)
     sql.add_argument("cluster")
     sql.set_defaults(run=_e2e_sql)
-    commands.add_parser("e2e-matrix", help="print every catalog image as JSON").set_defaults(
-        run=_e2e_matrix
-    )
+    commands.add_parser(
+        "e2e-matrix", help="print every catalog image on every architecture as JSON"
+    ).set_defaults(run=_e2e_matrix)
 
     args = parser.parse_args()
     try:

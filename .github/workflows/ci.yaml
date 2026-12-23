@@ -90,9 +90,9 @@ jobs:
           echo "include=$include" >> "$GITHUB_OUTPUT"
 
   e2e:
-    name: E2E (${{ matrix.os }}, ${{ matrix.major }})
+    name: E2E (${{ matrix.os }}, ${{ matrix.major }}, ${{ matrix.arch }})
     needs: e2e-matrix
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
     permissions:
       contents: read
     strategy:
