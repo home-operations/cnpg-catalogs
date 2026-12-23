@@ -18,13 +18,13 @@ e2e:
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-trixie@sha256:8558710697099208adca3a816c309af51cd96dcc26bb44909345d00f9ab5339f
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612221513-18-trixie@sha256:c212212e93845ff0b12bb00e69173d558ae782954ccd8e88ef14f911aee770f3
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-bookworm@sha256:8c31ae892872bf42284a3c4b3aacdbff4917d1362798ae32c3f59831820385c0
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612221513-18-bookworm@sha256:45c77a00aa03f666b7ac925e228930e38c571b372aa77f86956b8abe3dfa6040
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-trixie@sha256:343da94743bb1953a8cf13997bf0f5aa746be9f815eaf23b73d428c35c9ea6ca
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612221513-19-trixie@sha256:04a3f9ce3c79f7de8cca840d9387d6b4b4475b5bc5e5d9e57370d600c74ce248
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-bookworm@sha256:0bea7ad37b37b42d05ee0b80a8f9749b05eead745258869528491be7abc0c753
+    image: ghcr.io/cloudnative-pg/wal2json:2.7-202612221513-19-bookworm@sha256:d62b317228849ac672ecbccce3c49b339f1b649ea634da0760149494e91cc259
