@@ -2,31 +2,31 @@
 images:
   - major: 15
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:15.20-202612210809-minimal-trixie@sha256:b1f0769720ec823597b913ee5eeddd836ff7821df54a1d7781cc050b10d7bd32
+    image: ghcr.io/cloudnative-pg/postgresql:15.20-202612280809-minimal-trixie@sha256:a6ed3ec73e41beb7a96de8b25d80c3ad91e401048716df0979b7f1abf22d781e
   - major: 15
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgresql:15.20-202612210809-minimal-bookworm@sha256:4dc868043648b912528d9eae6427bed0b30b0fceadf8be0a8cecb96df7ab836f
+    image: ghcr.io/cloudnative-pg/postgresql:15.20-202612280809-minimal-bookworm@sha256:b5d22d26542bd9024f5e0644653acb984a83044ddf036d996f20e1f27063130c
   - major: 16
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:16.16-202612210809-minimal-trixie@sha256:f3a635de522d50756e4bf45e8c6d253f1d4595972c059e9881dbd80088ccc6d9
+    image: ghcr.io/cloudnative-pg/postgresql:16.16-202612280809-minimal-trixie@sha256:c4437df9a76b9f3c0fe64a007225386346b5be3bd8c78a484620500547e1fa0d
   - major: 16
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgresql:16.16-202612210809-minimal-bookworm@sha256:8768dd9d3d994de3861c006cdd4cf63d67acf66ffd7d9d5f4d4a79fa0922aabc
+    image: ghcr.io/cloudnative-pg/postgresql:16.16-202612280809-minimal-bookworm@sha256:1553366f5d6cfe5ed8473524527eeed9eb3f2843b11930b7b4c880cba8ada393
   - major: 17
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:17.12-202612210809-minimal-trixie@sha256:cc034525dd9b064022fdd72fb3653167fcd396e1bcfa0aea5f6185e1ac374b52
+    image: ghcr.io/cloudnative-pg/postgresql:17.12-202612280809-minimal-trixie@sha256:9f6f30c5471cb84b79178a22c199ab0849dab41f2a167d7b454678b376a5cc8e
   - major: 17
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgresql:17.12-202612210809-minimal-bookworm@sha256:72c37a359acd835dcaa9fdbae4ce1272909b1e9cbb47b19fbaca2d20533b1798
+    image: ghcr.io/cloudnative-pg/postgresql:17.12-202612280809-minimal-bookworm@sha256:7fb04c1194191b852b9d48eab7dd4b8aebe54070de1f3fab44bb91d99833c731
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
+    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612280809-minimal-trixie@sha256:f438b123b736732a3632dd6475336f28f5ba6f0ae947f0a857d554b03d4d980d
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-minimal-bookworm@sha256:8a7000d4952e415cafc638a1d6c162f0aec904acbb250da4f8b43694a7b74877
+    image: ghcr.io/cloudnative-pg/postgresql:18.7-202612280809-minimal-bookworm@sha256:0c2ef2cbcbf0562592ad42783db9dec906008a602ff80633c5d102b608c8929a
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-trixie@sha256:fadec19fa20bff42f0bdeeb340b990b1f82fcd15510b8dcc942f9f362a893206
+    image: ghcr.io/cloudnative-pg/postgresql:19.0-202612280809-minimal-trixie@sha256:6d49d27c46357c97e4e6b3226c5a7128abf20f342ee8efb5571ac501c64ba800
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-bookworm@sha256:27f766e1128b3712b92b8acf1a62a3bbf13fecec4f39458f99c5aa78449f747e
+    image: ghcr.io/cloudnative-pg/postgresql:19.0-202612280809-minimal-bookworm@sha256:6afc5a7297220fe07821c434943ceec52a306764cb35731d7c9fbb2dfb8452bf
