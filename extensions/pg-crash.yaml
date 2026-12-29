@@ -6,13 +6,13 @@ e2e:
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612261124-18-trixie@sha256:4e9dc83c2c4960d88c1ffaaa0ed19e4ee9d4026b665177bdcc18a3557974c5f5
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612291702-18-trixie@sha256:a6d1af4010508e27bb3c5a8723436a1efabe397652407cc696f82f389762f44a
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612261124-18-bookworm@sha256:a1533f80abc17c812ae6f30e12e426e769d0968b838723f41efd2b73804f41e6
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612291702-18-bookworm@sha256:f8e64817528581ede096e0ccfb977079e2d4a988ff8a95129c182b9dcbef4abe
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612261124-19-trixie@sha256:885b281cd64ed090411d6ad1c05c29087d5d1e184aa2f6224096aa760d7ce032
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612291702-19-trixie@sha256:e855431e6738406c063eeb7de3f1876ddb5f7df5b94a046c32d7a2d3958bc985
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612261124-19-bookworm@sha256:81be80ac07945b93f6d16957d4621359926c78affb1371d42ea50b9fc1c31a51
+    image: ghcr.io/cloudnative-pg/pg-crash:0.3-202612291702-19-bookworm@sha256:a680cb38365eae467b94de25ac089b68d9f767db5745cd865014e7965e63dee6
