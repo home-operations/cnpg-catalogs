@@ -8,13 +8,13 @@ env:
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612261140-18-trixie@sha256:6b65534154a6501c080f8ae695bb8d7cadb08444d8426c1c4cd1a43d3974193b
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612291733-18-trixie@sha256:4b491839a14715edc27c791cd6bcf67d575cb1a4570b9affccaa88e47198e082
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612261140-18-bookworm@sha256:186945f32fca5e865d6ddb24ecc44bbfb4e52239f559e18842b0034ab8e29d39
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612291733-18-bookworm@sha256:3643f603bffe1c1da967bd1960805aac8a3266361a8906f73d82ea354a570eee
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612261140-19-trixie@sha256:ba842e395022039cb0ba373e8c1bda2192e4595398b1620db5daad0e231d5d14
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612291733-19-trixie@sha256:dad6b809a43bcd88073ebb6c5f6c84e6afe2195f7c43d1c3f93fea7dfd1575a3
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612261140-19-bookworm@sha256:8f6582bac1a1ed8ff5d43896c9496cb5f096db2a7f7fd5253fefbc8e44823de6
+    image: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-202612291733-19-bookworm@sha256:18120ac558fb99a5cd920f7c1e2901ce5399be0b451e9127b346398919d5fae6
