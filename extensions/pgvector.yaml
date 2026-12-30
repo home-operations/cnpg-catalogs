@@ -3,13 +3,13 @@ sql_name: vector
 images:
   - major: 18
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291702-18-trixie@sha256:7a12c22b3e4b3b92308b42c6ea5d1b4804941a7346cdf35ff5c08d392717bebc
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291718-18-trixie@sha256:6f60f131c6a5b3dfe94902e9f33a7161c2a294366b967fd0ee787261e6d9c30b
   - major: 18
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291702-18-bookworm@sha256:bdbb04031e943e94cf1f509f21cda0530900558e04d36b657d3cc3b8487ac1b3
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291718-18-bookworm@sha256:c241f31df8867975d48fc43680637d8964dd6c676e49311115c53d5a553fa0ab
   - major: 19
     os: [trixie]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291702-19-trixie@sha256:23d53f6c525e3fc2ccd104c7b9a54305f386447e89204da9a835c19e5580970f
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291718-19-trixie@sha256:ecbda7ca906eb1901d5db0cf6bfdd8029a6ff1b2a5179a1a81e514a6333ba7c7
   - major: 19
     os: [bookworm]
-    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291702-19-bookworm@sha256:1cbe10be1b93286c5cd8dd513365ba5ef0bbab619fc9e30e0e166ff9e6dcffb8
+    image: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612291718-19-bookworm@sha256:7885f6c45fdb9f307f5b7678cc6ec60cbbcaa2a26f59ee20d3f6846af4393960
